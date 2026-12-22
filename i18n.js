@@ -17,6 +17,10 @@
 
     // ---------- Capa ----------
     'Posicionamento em redes sociais': 'Social media positioning',
+    'Viaza · Portfólio de vídeos': 'Viaza · Video Portfolio',
+    'Portfólio de vídeos': 'Video portfolio',
+    'Portfólio': 'Video',
+    'de vídeos': 'portfolio',
     'Proposta para o Instagram': 'Instagram proposal',
     'Posicionamento em': 'Social media',
     'redes sociais': 'positioning',
