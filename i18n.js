@@ -69,6 +69,8 @@
     '3 vídeos': '3 videos',
     'Festa da empresa': 'Company party',
     'UGC Creator + Criadora de conteúdo': 'UGC Creator + Content Creator',
+    'Sou designer e editor de vídeo. Faço Reels, carrosséis, motion e animação para as redes sociais.': 'I am a designer and video editor. I make Reels, carousels, motion, and animation for social media.',
+    'Cria conteúdo para redes sociais e posicionamento de marca. Roteiriza, filma e define o formato, vídeo ou carrossel, conforme a estratégia de cada marca.': 'She creates content for social media and brand positioning. She writes, films, and picks the format, video or carousel, to fit each brand’s strategy.',
     'Telão de evento': 'Event big screen',
     'Ver a apresentação': 'See the presentation',
     'O vídeo': 'The video',
@@ -214,6 +216,15 @@
     'Igor Souza, com a IA como apoio, cuida de pesquisa e estratégia editorial, copywriting, design e UX, edição de vídeo, e métricas e otimização':
       'Igor Souza, with AI assistance, handles research and editorial strategy, copywriting, design and UX, video editing, and metrics and optimization',
     'Navegação dos slides': 'Slide navigation',
+    'Posicionamento em redes sociais com estratégia, vídeo e criação de conteúdo.': 'Social media positioning through strategy, video, and content creation.',
+    'Igor Souza e Maria Eduarda, em parceria, cuidam de pesquisa e estratégia editorial, copywriting, design e UX, edição de vídeo, e métricas e otimização':
+      'Igor Souza and Maria Eduarda, in partnership, handle research and editorial strategy, copywriting, design and UX, video editing, and metrics and optimization',
+    'UGC Creator e criadora de conteúdo': 'UGC Creator and content creator',
+    'Estratégia, direção criativa e execução': 'Strategy, creative direction, and execution',
+    '“Toda estratégia de aquisição precisa de uma presença digital à altura da confiança que pretende conquistar. Afinal, despertar o interesse é apenas o primeiro passo. Sustentar a credibilidade da marca é o que dá consistência a toda a jornada do consumidor.”':
+      '“Every acquisition strategy needs a digital presence worthy of the trust it aims to earn. After all, sparking interest is only the first step. Sustaining the brand’s credibility is what gives consistency to the entire consumer journey.”',
+    'Anterior': 'Previous',
+    'Próximo': 'Next',
     'Slide anterior': 'Previous slide',
     'Próximo slide': 'Next slide',
     'Índice da apresentação': 'Presentation index',

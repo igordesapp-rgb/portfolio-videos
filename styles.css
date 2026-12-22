@@ -1870,3 +1870,23 @@ button.vid__media .vid__play svg { width: 22px; height: 22px; }
 .byline__avatar--ini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .lightbox__video { width: min(86vw, calc(82vh * var(--r, 9 / 16))); aspect-ratio: var(--r, 9 / 16); }
+
+/* Página 4: parceria Igor + Duda no mesmo card */
+.circuit__card--duo { width: clamp(268px, 21vw, 312px); flex-direction: row; align-items: flex-start; justify-content: center; gap: 8px; padding-inline: 12px; }
+.duo { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.duo .circuit__photo--wide { width: clamp(84px, 11.5vh, 104px); }
+.circuit--v5 .duo .circuit__name { font-size: 14.5px; white-space: nowrap; }
+.circuit--v5 .duo .vbadge { width: 15px; height: 15px; }
+.duo .circuit__sub { font-size: 12px; }
+.duo__plus { flex: none; width: 28px; height: 28px; margin-top: calc(clamp(84px, 11.5vh, 104px) / 2 - 14px); border-radius: 50%; display: grid; place-items: center; background: #fff; color: #0b0b0a; }
+.duo__plus svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+@media (max-width: 720px) { .circuit--v5 .circuit__card--duo { width: 100%; max-width: 340px; } }
+
+/* Páginas 2 e 3: descrição curta. No computador fica ao lado do título (não empurra os vídeos); no celular, embaixo */
+.vids-desc { margin-top: 12px; max-width: 60ch; font-size: 16px; line-height: 1.5; }
+@media (min-width: 1100px) {
+  .vids-head:has(.vids-desc) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(32px, 4vw, 64px); align-items: end; }
+  .vids-head:has(.vids-desc) > .byline { grid-column: 1; justify-self: start; }
+  .vids-head:has(.vids-desc) > .display { grid-column: 1; }
+  .vids-head > .vids-desc { grid-column: 2; grid-row: 1 / span 2; justify-self: end; margin: 0 0 6px; max-width: 42ch; font-size: clamp(14.5px, 1.1vw, 17px); }
+}

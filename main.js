@@ -21,7 +21,7 @@
     const foto = maria
       ? '<span class="byline__avatar byline__avatar--ini"><i aria-hidden="true">ME</i><img src="assets/maria-eduarda.webp" alt="Maria Eduarda" onerror="this.remove()" /></span>'
       : '<img class="byline__avatar" src="assets/igor.webp" alt="Igor Souza" width="56" height="56" />';
-    const linha = maria ? '' : meta === '@oigorsop' ? '@oigorsop' : `@oigorsop<span class="dot"></span>${esc(meta)}`;
+    const linha = maria ? '@madu' : meta === '@oigorsop' ? '@oigorsop' : `@oigorsop<span class="dot"></span>${esc(meta)}`;
     el.outerHTML = `
       <div class="byline${lg ? ' byline--lg' : ''}">
         ${foto}

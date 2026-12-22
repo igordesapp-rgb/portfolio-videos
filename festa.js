@@ -42,21 +42,26 @@
   const poster = (v, big) => `<img src="${v.poster}" alt="" /><button type="button" class="fd-play${big ? ' fd-play--big' : ''}" aria-label="Assistir ao vídeo">${PLAY}${big ? '<span>Assistir ao vídeo</span>' : ''}</button>`;
 
   // monta o pop-up de uma categoria
-  const build = (name, title, DECK) => {
+  // quando: em que largura de tela esta versão abre (sem isso, abre em todas)
+  const CELULAR = '(max-width: 900px)';
+  const build = (name, title, DECK, quando) => {
   const videos = []; // todos os players, para parar ao trocar de parte ou fechar
   const frame = (v, big) => { videos.push(v); return `<div class="fd-frame" data-v="${videos.length - 1}">${poster(v, big)}</div>`; };
   const head = (s) => `<p class="fd-kicker">${s.kicker}</p><h3 class="fd-title">${s.title}</h3><p class="fd-text">${s.text}</p>`;
 
+  // celular: controles do carrossel (setas e bolinhas)
+  const ctrl = (n) => (n < 2 ? '' : `<div class="fd-ctrl"><button type="button" data-car="-1" aria-label="Anterior">←</button><span class="fd-dots">${'<i></i>'.repeat(n)}</span><button type="button" data-car="1" aria-label="Próximo">→</button></div>`);
+
   const slide = (s) => {
     if (s.video) return `<div class="fd-fit"><div class="fd-film" style="--ar:${s.video.ar}">${frame(s.video, true)}</div></div>`;
     if (s.items) {
-      return `<div class="fd-head">${head(s)}</div><ul class="fd-items">${s.items.map((it) => `
-        <li><img src="${IMG}${it.img}" alt="" /><b>${it.name}</b><small>${it.seen}</small><p>${it.text}</p></li>`).join('')}</ul>`;
+      return `<div class="fd-head">${head(s)}</div><ul class="fd-items fd-car">${s.items.map((it) => `
+        <li><img src="${IMG}${it.img}" alt="" /><b>${it.name}</b><small>${it.seen}</small><p>${it.text}</p></li>`).join('')}</ul>${ctrl(s.items.length)}`;
     }
     const sum = s.films.reduce((t, f) => t + f.ar, 0);
     const side = s.title ? `<div class="fd-head">${head(s)}<dl class="fd-facts">${s.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>` : '';
     return `${side}
-      <div class="fd-fit" style="--sum:${sum}; --gaps:${s.films.length - 1}">${s.films.map((f) => `<div class="fd-film fd-film--row" style="--ar:${f.ar}">${frame(f)}<p class="fd-cap">${f.label}</p></div>`).join('')}</div>`;
+      <div class="fd-fit fd-car${s.films.some((f) => f.ar > 1) && s.films.some((f) => f.ar < 1) ? ' fd-car--mix' : ''}" style="--sum:${sum}; --gaps:${s.films.length - 1}">${s.films.map((f) => `<div class="fd-film fd-film--row${f.ar > 1 ? ' fd-film--wide' : ''}" style="--ar:${f.ar}">${frame(f)}<p class="fd-cap">${f.label}</p></div>`).join('')}</div>${ctrl(s.films.length)}`;
   };
 
   const el = document.createElement('div');
@@ -87,6 +92,39 @@
     const f = v.parentElement;
     f.innerHTML = poster(videos[f.dataset.v], !!f.closest('.fd-slide--video'));
   });
+  // carrossel do celular: marca a bolinha certa e para o vídeo quando a pessoa passa para outro
+  const cars = [...el.querySelectorAll('.fd-car')].map((track) => {
+    const box = track.nextElementSibling;
+    if (!box || !box.matches('.fd-ctrl')) return null;
+    const cards = [...track.children];
+    const dots = [...box.querySelectorAll('i')];
+    const [prev, next] = box.querySelectorAll('button');
+    let at = 0;
+    let moved = false; // só para o vídeo se foi a pessoa que passou (girar o celular não conta)
+    const max = () => track.scrollWidth - track.clientWidth;
+    const pos = (k) => { // primeiro encosta na esquerda, os do meio centralizam, o último encosta na direita
+      const c = cards[k];
+      const mid = c.offsetLeft - track.offsetLeft - (track.clientWidth - c.offsetWidth) / 2;
+      return k === 0 ? 0 : k === cards.length - 1 ? max() : Math.max(0, Math.min(max(), mid));
+    };
+    const sync = () => {
+      box.hidden = max() < 4;
+      const x = track.scrollLeft;
+      let k = 0;
+      cards.forEach((_, j) => { if (Math.abs(pos(j) - x) < Math.abs(pos(k) - x)) k = j; });
+      if (k !== at && moved) stopAll();
+      at = k;
+      dots.forEach((d, j) => d.classList.toggle('is-on', j === k));
+      prev.disabled = k === 0;
+      next.disabled = k === cards.length - 1;
+    };
+    const step = (d) => { moved = true; track.scrollTo({ left: pos(Math.max(0, Math.min(cards.length - 1, at + d))), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+    ['touchstart', 'pointerdown', 'wheel'].forEach((t) => track.addEventListener(t, () => { moved = true; }, { passive: true }));
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', () => { moved = false; if (!el.hidden) sync(); });
+    return { box, step, sync, reset: () => { moved = false; track.scrollLeft = 0; sync(); } };
+  }).filter(Boolean);
+
   const go = (i) => {
     cur = Math.max(0, Math.min(DECK.length - 1, i));
     stopAll();
@@ -94,6 +132,7 @@
     navs.forEach((b, k) => { b.classList.toggle('is-on', k === cur); if (k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     steps[0].disabled = cur === 0;
     steps[1].disabled = cur === DECK.length - 1;
+    cars.forEach((c) => c.reset());
   };
   const open = (from) => {
     back = from;
@@ -111,13 +150,15 @@
 
   document.addEventListener('click', (e) => {
     const opener = e.target.closest(`[data-deck="${name}"]`);
-    if (opener) { open(opener); return; }
+    if (opener) { if (!quando || matchMedia(quando).matches) open(opener); return; }
     if (el.hidden || !el.contains(e.target)) return;
     if (e.target.closest('.fd-close')) { close(); return; }
     const nav = e.target.closest('[data-go]');
     if (nav) { go(Number(nav.dataset.go)); return; }
     const step = e.target.closest('[data-step]');
     if (step) { go(cur + Number(step.dataset.step)); return; }
+    const car = e.target.closest('[data-car]');
+    if (car) { cars.find((c) => c.box.contains(car)).step(Number(car.dataset.car)); return; }
     const f = e.target.closest('.fd-frame');
     if (f && !f.querySelector('video, iframe')) {
       stopAll();
@@ -156,6 +197,9 @@
       const [w, h] = v.ratio.split('/').map(Number);
       return { file: v.file, yt: v.youtubeId, poster: v.cover, ar: w / h, label: v.label };
     });
-    build(c.deck, c.titulo, c.lado ? [{ nav: c.titulo, films: list }] : list.map((video) => ({ nav: video.label, video })));
+    const juntos = [{ nav: c.titulo, films: list }];
+    if (c.lado) { build(c.deck, c.titulo, juntos); return; }
+    build(c.deck, c.titulo, list.map((video) => ({ nav: video.label, video })), '(min-width: 900.02px)');
+    build(c.deck, c.titulo, juntos, CELULAR);
   });
 })();
