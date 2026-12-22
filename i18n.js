@@ -227,8 +227,8 @@
       'Igor Souza, with AI assistance, handles research and editorial strategy, copywriting, design and UX, video editing, and metrics and optimization',
     'Navegação dos slides': 'Slide navigation',
     'Posicionamento em redes sociais com estratégia, vídeo e criação de conteúdo.': 'Social media positioning through strategy, video, and content creation.',
-    'Igor Souza e Maria Eduarda, em parceria, cuidam de pesquisa e estratégia editorial, copywriting, design e UX, edição de vídeo, e métricas e otimização':
-      'Igor Souza and Maria Eduarda, in partnership, handle research and editorial strategy, copywriting, design and UX, video editing, and metrics and optimization',
+    'Igor Souza e Maria Eduarda cuidam de pesquisa e estratégia editorial, copywriting, design e UX, edição de vídeo, e métricas e otimização':
+      'Igor Souza and Maria Eduarda handle research and editorial strategy, copywriting, design and UX, video editing, and metrics and optimization',
     'UGC Creator e criadora de conteúdo': 'UGC Creator and content creator',
     'Estratégia, direção criativa e execução': 'Strategy, creative direction, and execution',
     '“Toda estratégia de aquisição precisa de uma presença digital à altura da confiança que pretende conquistar. Afinal, despertar o interesse é apenas o primeiro passo. Sustentar a credibilidade da marca é o que dá consistência a toda a jornada do consumidor.”':
