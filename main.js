@@ -244,6 +244,23 @@
       const card = $('.circuit__card', circuit);
       if (card) {
         const K = rel(card.getBoundingClientRect());
+        // Celular: card em cima e habilidades embaixo. A luz sai da base do card, desce pela esquerda e entra em cada uma
+        const S0 = rel(skills[0].getBoundingClientRect());
+        if (K.b <= S0.t) {
+          const busM = xEnd - 18;
+          const yTurn = K.b + (S0.t - K.b) / 2;
+          const c = 10;
+          skills.forEach((sk, k) => {
+            const y = rel(sk.getBoundingClientRect()).cy;
+            const d = `M ${K.cx} ${K.b} V ${yTurn - c} Q ${K.cx} ${yTurn} ${K.cx - c} ${yTurn} H ${busM + c} Q ${busM} ${yTurn} ${busM} ${yTurn + c} V ${y - c} Q ${busM} ${y} ${busM + c} ${y} H ${xEnd}`;
+            add('path', { d, class: 'circuit__trace', pathLength: 100 }, { '--d': k });
+            add('path', { d, class: 'circuit__flow', pathLength: 100 }, { '--d': k });
+            add('circle', { cx: xEnd, cy: y, r: 3.4, class: 'circuit__pin circuit__pin--skill' });
+          });
+          add('circle', { cx: (K.cx + busM) / 2, cy: yTurn, r: 2.2, class: 'circuit__dot' });
+          add('circle', { cx: K.cx, cy: K.b, r: 4, class: 'circuit__pin circuit__pin--hub' });
+          return;
+        }
         const x0 = K.r;          // as trilhas saem da lateral do card, na altura do centro da foto
         const y0 = P.cy;
         // a linha vertical das trilhas fica sempre à direita da pílula "IA como apoio", sem encostar nela

@@ -1926,3 +1926,10 @@ button.vid__media .vid__play svg { width: 22px; height: 22px; }
   .slide--cover { padding-bottom: 24vh; padding-bottom: 24svh; }
   .slide--cover .orb { right: auto; left: 50%; top: auto; bottom: 0; width: 128vw; max-width: 640px; transform: translate(-50%, 58%); }
 }
+
+/* Página 4 no celular: as trilhas de luz também aparecem, descendo do card até cada habilidade */
+@media (max-width: 560px) {
+  .circuit--v5 { row-gap: 40px; padding-inline: 18px; }
+  .circuit--v5 .circuit__svg { display: block; }
+  .circuit--v5 .circuit__skills { padding-left: 26px; }
+}

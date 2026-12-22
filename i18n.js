@@ -18,7 +18,7 @@
     // ---------- Capa ----------
     'Posicionamento em redes sociais': 'Social media positioning',
     'Portfólio IG Digital': 'IG Digital Portfolio',
-    'Vídeos, Reels e conteúdo para marcas que querem se posicionar nas redes sociais.': 'Videos, Reels, and content for brands that want to stand out on social media.',
+    'Presença digital que desperta interesse, conquista confiança e sustenta a credibilidade da marca.': 'A digital presence that sparks interest, earns trust, and sustains brand credibility.',
     'Portfólio de vídeos': 'Video portfolio',
     'Portfólio': 'Portfolio',
     'de vídeos': 'portfolio',
