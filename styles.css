@@ -1845,7 +1845,7 @@ button.vid__media .vid__play svg { width: 22px; height: 22px; }
 .cat { position: relative; display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 14px 14px 20px; text-align: left; color: #fff; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; transition: border-color .3s ease, background-color .3s ease, transform .4s cubic-bezier(.22,.61,.36,1); }
 .cat:hover, .cat:focus-visible { border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.08); transform: translateY(-4px); }
 .cat:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.cat__media { position: relative; display: block; height: clamp(200px, calc(100vh - 490px), 400px); overflow: hidden; border-radius: 14px; background: #111; }
+.cat__media { position: relative; display: block; height: clamp(150px, calc(100vh - 570px), 400px); overflow: hidden; border-radius: 14px; background: #111; }
 .cat__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; transition: transform .7s cubic-bezier(.22,.61,.36,1); }
 .cat:hover .cat__media img { transform: scale(1.04); }
 .cat__play { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #121212; background: rgba(255,255,255,.92); }
@@ -1887,6 +1887,14 @@ button.vid__media .vid__play svg { width: 22px; height: 22px; }
 .pres-head .display { margin-top: clamp(10px, 1.8vh, 18px); }
 .pres-head .display .muted { display: block; }
 @media (max-width: 1024px) { .pres-head { gap: 14px; } .pres-head .lead { max-width: 60ch; font-size: 17px; } }
+
+/* Página 2: faixa que apresenta o case antes dos cards */
+.case-bar { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(16px, 2.6vh, 24px); padding-top: clamp(16px, 2.8vh, 26px); border-top: 1px solid rgba(255,255,255,.14); }
+#mohz .pres-head { margin-bottom: clamp(36px, 7.4vh, 72px); }
+.case-bar__tag { padding: 5px 12px 6px; border-radius: 99px; background: #ff0f6f; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.case-bar__name { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: #fff; }
+.case-bar__text { margin-left: auto; font-size: 15px; line-height: 1.4; color: rgba(255,255,255,.65); }
+@media (max-width: 760px) { .case-bar { flex-wrap: wrap; row-gap: 8px; } .case-bar__text { flex-basis: 100%; margin-left: 0; } }
 
 /* Última página no celular: mais alta, com as ondas só embaixo do texto */
 @media (max-width: 760px), (max-height: 480px) {

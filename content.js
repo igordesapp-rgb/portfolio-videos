@@ -50,7 +50,7 @@ window.STOX_CONTENT = {
         ],
       },
       {
-        deck: 'reels', titulo: 'Reels', nota: '3 vídeos', capa: 'assets/mohz/reels-01.webp', foco: '50% 75%', lado: true,
+        deck: 'reels', titulo: 'Reels', nota: '3 vídeos', capa: 'assets/mohz/reels-01.webp', foco: '50% 67%', lado: true,
         videos: [
           { youtubeId: 'etoobytApsc', file: '../../Projetos 2026/MOHZ/Vídeos/POST 01/reels-tabela-periodica.mp4', cover: 'assets/mohz/reels-01.webp', label: 'Tabela periódica', ratio: '9 / 16' },
           { youtubeId: 'Ren6Jq7tvXc', file: '../../Projetos 2026/MOHZ/Vídeos/POST FGC/reels-fgc-garantia-FINAL.mp4', cover: 'assets/mohz/reels-fgc.webp', label: 'O que o FGC cobre', ratio: '9 / 16' },
