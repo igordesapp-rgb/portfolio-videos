@@ -17,10 +17,10 @@
 
     // ---------- Capa ----------
     'Posicionamento em redes sociais': 'Social media positioning',
-    'Portfólio de vídeos · Igor Souza': 'Video Portfolio · Igor Souza',
+    'Portfólio IG Digital': 'IG Digital Portfolio',
     'Vídeos, Reels e conteúdo para marcas que querem se posicionar nas redes sociais.': 'Videos, Reels, and content for brands that want to stand out on social media.',
     'Portfólio de vídeos': 'Video portfolio',
-    'Portfólio': 'Video',
+    'Portfólio': 'Portfolio',
     'de vídeos': 'portfolio',
     'Proposta para o Instagram': 'Instagram proposal',
     'Posicionamento em': 'Social media',
