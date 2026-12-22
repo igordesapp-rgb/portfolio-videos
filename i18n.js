@@ -17,7 +17,8 @@
 
     // ---------- Capa ----------
     'Posicionamento em redes sociais': 'Social media positioning',
-    'Viaza · Portfólio de vídeos': 'Viaza · Video Portfolio',
+    'Portfólio de vídeos · Igor Souza': 'Video Portfolio · Igor Souza',
+    'Vídeos, Reels e conteúdo para marcas que querem se posicionar nas redes sociais.': 'Videos, Reels, and content for brands that want to stand out on social media.',
     'Portfólio de vídeos': 'Video portfolio',
     'Portfólio': 'Video',
     'de vídeos': 'portfolio',
@@ -71,6 +72,10 @@
     'Case': 'Case study',
     'Vídeos feitos para a TV, as redes sociais e a festa da empresa.': 'Videos made for TV, social media, and the company party.',
     'Diretor criativo': 'Creative Director',
+    'Criadora de conteúdo + UGC Creator': 'Content Creator + UGC Creator',
+    'Planeja, roteiriza e cria carrosséis, Reels e posts estáticos conforme a estratégia da marca, com relatório dos resultados.': 'She plans, writes, and creates carousels, Reels, and static posts to fit the brand’s strategy, with a report on the results.',
+    'Roteiriza, filma e aparece nos vídeos, com temas ligados à marca e a linguagem natural das redes sociais.': 'She writes, films, and appears in the videos, with topics tied to the brand and the natural tone of social media.',
+    'Exemplos de vídeos em que ela aparece': 'Examples of videos she appears in',
     'UGC Creator +': 'UGC Creator +',
     'Criadora de conteúdo': 'Content Creator',
     'UGC Creator + Criadora de conteúdo': 'UGC Creator + Content Creator',
