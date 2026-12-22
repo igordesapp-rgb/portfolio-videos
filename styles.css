@@ -1845,7 +1845,7 @@ button.vid__media .vid__play svg { width: 22px; height: 22px; }
 .cat { position: relative; display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 14px 14px 20px; text-align: left; color: #fff; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; transition: border-color .3s ease, background-color .3s ease, transform .4s cubic-bezier(.22,.61,.36,1); }
 .cat:hover, .cat:focus-visible { border-color: rgba(255,255,255,.32); background: rgba(255,255,255,.08); transform: translateY(-4px); }
 .cat:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.cat__media { position: relative; display: block; height: clamp(200px, calc(100vh - 440px), 400px); overflow: hidden; border-radius: 14px; background: #111; }
+.cat__media { position: relative; display: block; height: clamp(200px, calc(100vh - 490px), 400px); overflow: hidden; border-radius: 14px; background: #111; }
 .cat__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; transition: transform .7s cubic-bezier(.22,.61,.36,1); }
 .cat:hover .cat__media img { transform: scale(1.04); }
 .cat__play { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #121212; background: rgba(255,255,255,.92); }
@@ -1872,7 +1872,7 @@ button.vid__media .vid__play svg { width: 22px; height: 22px; }
 .lightbox__video { width: min(86vw, calc(82vh * var(--r, 9 / 16))); aspect-ratio: var(--r, 9 / 16); }
 
 /* Página 4: parceria Igor + Duda no mesmo card */
-.circuit__card--duo { width: clamp(268px, 21vw, 312px); flex-direction: row; align-items: flex-start; justify-content: center; gap: 8px; padding-inline: 12px; }
+.circuit__card--duo { width: clamp(296px, 22.5vw, 330px); flex-direction: row; align-items: flex-start; justify-content: center; gap: 8px; padding-inline: 12px; }
 .duo { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
 .duo .circuit__photo--wide { width: clamp(84px, 11.5vh, 104px); }
 .circuit--v5 .duo .circuit__name { font-size: 14.5px; white-space: nowrap; }
@@ -1881,12 +1881,15 @@ button.vid__media .vid__play svg { width: 22px; height: 22px; }
 .duo__plus { flex: none; width: 28px; height: 28px; margin-top: calc(clamp(84px, 11.5vh, 104px) / 2 - 14px); border-radius: 50%; display: grid; place-items: center; background: #fff; color: #0b0b0a; }
 .duo__plus svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
 @media (max-width: 720px) { .circuit--v5 .circuit__card--duo { width: 100%; max-width: 340px; } }
+@media (max-width: 400px) { .circuit__card--duo { gap: 2px; padding-inline: 8px; } .circuit--v5 .duo .circuit__name { font-size: 13.5px; gap: 3px; } }
 
-/* Páginas 2 e 3: descrição curta. No computador fica ao lado do título (não empurra os vídeos); no celular, embaixo */
-.vids-desc { margin-top: 12px; max-width: 60ch; font-size: 16px; line-height: 1.5; }
-@media (min-width: 1100px) {
-  .vids-head:has(.vids-desc) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(32px, 4vw, 64px); align-items: end; }
-  .vids-head:has(.vids-desc) > .byline { grid-column: 1; justify-self: start; }
-  .vids-head:has(.vids-desc) > .display { grid-column: 1; }
-  .vids-head > .vids-desc { grid-column: 2; grid-row: 1 / span 2; justify-self: end; margin: 0 0 6px; max-width: 42ch; font-size: clamp(14.5px, 1.1vw, 17px); }
+/* Páginas 2 e 3: assinatura e título à esquerda, texto solto à direita (mesmo modelo da página de referências) */
+.pres-head .display { margin-top: clamp(10px, 1.8vh, 18px); }
+.pres-head .display .muted { display: block; }
+@media (max-width: 1024px) { .pres-head { gap: 14px; } .pres-head .lead { max-width: 60ch; font-size: 17px; } }
+
+/* Última página no celular: mais alta, com as ondas só embaixo do texto */
+@media (max-width: 760px), (max-height: 480px) {
+  .slide--close.slide--wave { min-height: 100vh; min-height: 100svh; padding-bottom: 250px; }
+  .slide--wave .wave-mesh { inset: auto 0 0; height: 300px; -webkit-mask-image: linear-gradient(transparent 22%, #000 55%); mask-image: linear-gradient(transparent 22%, #000 55%); }
 }

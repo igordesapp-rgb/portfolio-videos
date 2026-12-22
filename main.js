@@ -26,7 +26,7 @@
       <div class="byline${lg ? ' byline--lg' : ''}">
         ${foto}
         <div class="byline__text">
-          <span class="byline__name">${maria ? 'Maria Eduarda' : `Igor Souza ${badge()}`}</span>
+          <span class="byline__name">${maria ? 'Maria Eduarda' : 'Igor Souza'} ${badge()}</span>
           ${linha ? `<span class="byline__meta">${linha}</span>` : ''}
         </div>
       </div>`;
@@ -964,7 +964,7 @@
     host.style.background = `radial-gradient(120% 60% at 50% 30%, rgba(${dot},0.07), transparent 60%), ${colors[0]}`;
 
     const resize = () => {
-      const w = host.clientWidth, h = host.clientHeight;
+      const w = canvas.clientWidth, h = canvas.clientHeight; // no celular as ondas ocupam só o rodapé da página
       if (w === W && h === H) return;
       W = w; H = h;
       canvas.width = Math.round(W * dpr);
@@ -1037,7 +1037,7 @@
 
     // onde no chão cai um ponto da tela (ignorando as ondas)
     const ground = (e) => {
-      const r = host.getBoundingClientRect();
+      const r = canvas.getBoundingClientRect();
       const sx = e.clientX - r.left, sy = e.clientY - r.top;
       if (sx < 0 || sy < 0 || sx > r.width || sy > r.height || sy <= hz + 4) return null;
       const z = Math.min(FAR, Math.max(NEAR, (CAM * f) / (sy - hz)));
