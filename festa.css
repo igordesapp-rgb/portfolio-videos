@@ -1,0 +1,72 @@
+/* Pop-ups das categorias e do telão da festa: visual do portfólio (Geist, rosa da Mohz, fundo desfocado) */
+.fd {
+  --pink: #ff0f6f; --soft: rgba(255,255,255,.7); --hair: rgba(255,255,255,.18);
+  position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; padding: 20px clamp(16px, 3vw, 48px) 28px;
+  color: #fff; font-family: "Geist", var(--sans);
+  background: radial-gradient(120% 100% at 50% 0%, rgba(0,0,0,.84), rgba(0,0,0,.94) 75%), url("assets/festa/bg-blur.webp") center / cover no-repeat #000;
+}
+.fd[hidden] { display: none; }
+.fd :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.fd-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; }
+.fd-top b { font-size: 20px; font-weight: 500; }
+.fd-close { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #121212; font-size: 26px; line-height: 1; display: grid; place-items: center; }
+.fd-body { flex: 1; min-height: 0; display: flex; gap: clamp(24px, 3vw, 48px); }
+
+.fd-nav { flex: 0 0 200px; display: flex; flex-direction: column; justify-content: center; gap: 36px; }
+.fd-nav li button { display: flex; align-items: baseline; gap: 16px; width: 100%; padding: 10px 0; font-size: 18px; font-weight: 500; text-align: left; color: rgba(255,255,255,.55); transition: color .3s ease; }
+.fd-nav li span { max-width: 160px; }
+.fd-nav li i { min-width: 20px; font-style: normal; font-size: 12px; }
+.fd-nav li button::after { content: ''; flex: 1; align-self: center; height: 1px; background: linear-gradient(90deg, var(--pink), transparent); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s ease; }
+.fd-nav li button:hover, .fd-nav li .is-on { color: #fff; }
+.fd-nav .is-on i { color: var(--pink); }
+.fd-nav li .is-on::after { transform: scaleX(1); }
+.fd-arrows { display: flex; gap: 8px; }
+.fd-arrows button { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.12); font-size: 18px; }
+.fd-arrows button:hover { background: rgba(255,255,255,.22); }
+.fd-arrows button:disabled { opacity: .3; pointer-events: none; }
+
+.fd--solo .fd-nav { display: none; }
+.fd-stage { position: relative; flex: 1; min-width: 0; }
+.fd-slide { position: absolute; inset: 0; display: flex; align-items: center; gap: clamp(24px, 3vw, 48px); opacity: 0; visibility: hidden; transform: translateX(3%); transition: opacity .5s ease, transform .7s cubic-bezier(.22,.61,.36,1), visibility 0s .5s; }
+.fd-slide.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.fd-head { flex: 0 0 clamp(220px, 24%, 330px); }
+.fd-kicker { font-size: 14px; font-weight: 500; color: #ff5c9c; }
+.fd-title { margin: 14px 0 16px; font-size: clamp(28px, 2.7vw, 46px); font-weight: 500; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
+.fd-text { font-size: clamp(15px, 1.15vw, 18px); line-height: 1.5; color: var(--soft); }
+.fd-facts { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hair); display: grid; gap: 14px; }
+.fd-facts dt { font-size: 13px; color: var(--soft); }
+.fd-facts dd { font-size: 16px; font-weight: 500; }
+
+/* vídeos: sempre inteiros, do maior tamanho que couber */
+.fd-fit { flex: 1; min-width: 0; align-self: stretch; container-type: size; display: flex; align-items: center; justify-content: center; gap: 24px; }
+.fd-film { flex: none; width: min(100cqw, calc(100cqh * var(--ar))); }
+.fd-film--row { width: calc(var(--ar) * min(100cqh - 36px, (100cqw - 24px * var(--gaps, 1)) / var(--sum))); }
+.fd-frame { position: relative; aspect-ratio: var(--ar); overflow: hidden; border-radius: 14px; background: #111; cursor: pointer; }
+.fd-frame img, .fd-frame video, .fd-frame iframe { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+.fd-frame video { object-fit: contain; background: #000; cursor: auto; }
+.fd-cap { padding-top: 10px; font-size: 14px; color: var(--soft); }
+.fd-play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 68px; height: 68px; border-radius: 999px; background: var(--pink); color: #fff; box-shadow: 0 12px 40px rgba(0,0,0,.45); transition: scale .2s ease; }
+.fd-play svg { width: 32px; height: 32px; }
+.fd-frame:hover .fd-play { scale: 1.06; }
+.fd-play--big { width: auto; height: 84px; padding: 0 38px 0 28px; font-size: 22px; font-weight: 600; white-space: nowrap; }
+.fd-play--big svg { width: 42px; height: 42px; }
+
+/* o que é cada elemento */
+.fd-items { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2.6vh, 28px) 20px; }
+.fd-items img { width: 100%; height: clamp(110px, 21vh, 230px); object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
+.fd-items b { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; }
+.fd-items small { display: block; margin: 2px 0 6px; font-size: 14px; color: #ff7fb1; }
+.fd-items p { font-size: 15px; line-height: 1.4; color: var(--soft); }
+
+@media (max-width: 900px) {
+  .fd { overflow-y: auto; }
+  .fd-body { flex-direction: column; }
+  .fd-nav { flex: none; gap: 12px; }
+  .fd-stage { flex: none; }
+  .fd-slide { position: static; display: none; flex-direction: column; align-items: stretch; }
+  .fd-slide.is-on { display: flex; }
+  .fd-fit { container-type: inline-size; flex: none; flex-direction: column; }
+  .fd-film, .fd-film--row { width: 100%; }
+  .fd-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .fd *, .fd *::after { transition: none !important; } }

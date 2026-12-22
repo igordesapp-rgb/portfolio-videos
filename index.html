@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Viaza · Posicionamento em redes sociais</title>
+  <meta name="description" content="Proposta de posicionamento da Viaza no Instagram, por Igor Souza." />
+  <meta property="og:title" content="Viaza · Posicionamento em redes sociais" />
+  <meta property="og:description" content="Conteúdo para posicionar a Viaza no Instagram e fortalecer a presença da marca." />
+  <meta property="og:image" content="assets/igor.webp" />
+  <meta name="theme-color" content="#fbfbfa" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b0b0b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%232f6bff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="festa.css" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <!-- Barra superior -->
+  <header class="topbar">
+    <a class="brand brand--me" href="#capa" aria-label="Igor Souza, Content Creator — voltar ao início">
+      <img class="brand__avatar" src="assets/igor.webp" alt="" width="34" height="34" />
+      <span class="brand__text"><span class="brand__name">Igor Souza <span class="vbadge vbadge--sm" data-badge></span></span><span class="brand__role">Content Creator</span></span>
+    </a>
+    <span class="topbar__label" id="topbar-label">Posicionamento em redes sociais</span>
+    <div class="topbar__right">
+      <!-- Idioma: português é o padrão; a escolha fica salva no navegador -->
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+        <button type="button" class="lang-switch__btn is-on" data-lang="pt" aria-pressed="true" aria-label="Português">PT</button>
+      </div>
+      <span class="topbar__count mono"><span id="count-now">01</span> / <span id="count-total">05</span></span>
+    </div>
+    <span class="progress" aria-hidden="true"><span id="progress-bar"></span></span>
+  </header>
+
+  <div class="theme-backdrop" aria-hidden="true"></div>
+  <main id="deck">
+
+    <!-- 01 · CAPA -->
+    <section class="slide slide--cover" id="capa" data-label="Posicionamento em redes sociais">
+      <div class="orb" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="wrap">
+        <span class="pill pill--mono">Proposta para o Instagram</span>
+        <h1 class="display">Posicionamento em <br />redes sociais</h1>
+        <p class="lead lead--xl">Conteúdo para posicionar a Viaza no Instagram e fortalecer a presença da marca.</p>
+        <div class="cover__foot">
+          <div data-byline data-size="lg" data-meta="Content Creator"></div>
+          <a class="btn" href="#mohz">Ver os vídeos <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · EDIÇÃO DE VÍDEO (preencha em content.js → "mohz") -->
+    <section class="slide slide--dark slide--videos" id="mohz" data-label="Edição de vídeo, motion e animação">
+      <div class="wrap">
+        <div class="vids-head">
+          <div data-byline></div>
+          <h2 class="display">Edição de vídeo, motion e animação</h2>
+        </div>
+        <div class="cats" data-cats="mohz"></div>
+      </div>
+    </section>
+
+    <!-- 03 · MARIA EDUARDA: VÍDEOS LADO A LADO (preencha em content.js → "videos") -->
+    <section class="slide slide--dark slide--videos" id="videos" data-label="UGC Creator + Criadora de conteúdo">
+      <div class="wrap">
+        <div class="vids-head">
+          <div data-byline data-pessoa="maria"></div>
+          <h2 class="display">UGC Creator + Criadora de conteúdo</h2>
+        </div>
+        <div class="vids-grid" data-videos="videos"></div>
+      </div>
+    </section>
+
+    <!-- 13 · O QUE EU ENTREGO -->
+    <section class="slide slide--dark slide--solid" id="entrega" data-label="O que eu entrego">
+      <div class="wrap">
+        <div class="deliver-grid">
+          <div class="deliver-copy">
+            <div data-byline></div>
+            <h2 class="display deliver-title">Estratégia, criação e análise em um processo integrado, combinando experiência profissional e inteligência artificial.</h2>
+          </div>
+          <div class="circuit circuit--v5" aria-label="Igor Souza, com a IA como apoio, cuida de pesquisa e estratégia editorial, copywriting, design e UX, edição de vídeo, e métricas e otimização">
+            <svg class="circuit__svg" aria-hidden="true"></svg>
+            <div class="circuit__side">
+              <!-- Card do Igor: foto larga, nome e papel -->
+              <div class="circuit__card">
+                <span class="circuit__photo circuit__photo--wide"><img src="assets/igor.webp" alt="Igor Souza" width="240" height="170" /></span>
+                <span class="circuit__name">Igor Souza <span class="vbadge vbadge--sm" data-badge></span></span>
+                <span class="circuit__sub">Estratégia • direção criativa • execução</span>
+              </div>
+              <!-- IA como apoio: ligada ao card por uma linha tracejada -->
+              <div class="circuit__aid">
+                <span class="circuit__aid-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="aid-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fc0ff"/><stop offset="1" stop-color="#3b6dff"/></linearGradient></defs><path fill="url(#aid-grad)" d="M10 3c.5 3.8 2.2 5.5 6 6-3.8.5-5.5 2.2-6 6-.5-3.8-2.2-5.5-6-6 3.8-.5 5.5-2.2 6-6z"/><path fill="url(#aid-grad)" d="M18 13c.3 2.1 1.1 2.9 3.2 3.2-2.1.3-2.9 1.1-3.2 3.2-.3-2.1-1.1-2.9-3.2-3.2 2.1-.3 2.9-1.1 3.2-3.2z"/></svg></span>
+                <span class="circuit__aid-text">IA como apoio</span>
+                <span class="circuit__aid-info" tabindex="0" aria-label="A IA ajuda a pesquisar e produzir mais rápido. As decisões são minhas.">i<span class="circuit__aid-tip" role="tooltip">A IA ajuda a pesquisar e produzir mais rápido. As decisões são minhas.</span></span>
+              </div>
+            </div>
+            <ul class="circuit__skills">
+              <li class="skill" style="--d:0; --c1:#3b6dff; --c2:#7aa2ff"><span class="skill__icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><b>Pesquisa e estratégia editorial</b></li>
+              <li class="skill" style="--d:1; --c1:#ffffff; --c2:#d9dde6"><span class="skill__icon skill__icon--light"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg></span><b>Copywriting</b></li>
+              <li class="skill" style="--d:2; --c1:#ff7a45; --c2:#ffb08a"><span class="skill__icon"><svg viewBox="0 0 24 24"><path d="M4 20c4-1 5-3 6-6l6-6a2.1 2.1 0 0 1 3 3l-6 6c-3 1-5 2-6 6"/><path d="m14 6 4 4"/></svg></span><b>Design e UX</b></li>
+              <li class="skill" style="--d:3; --c1:#6a4dff; --c2:#a08bff"><span class="skill__icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><b>Edição de vídeo</b></li>
+              <li class="skill" style="--d:4; --c1:#1fae5b; --c2:#6ee7a0"><span class="skill__icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>Métricas e otimização</b></li>
+            </ul>
+            <p class="circuit__note"><b>A IA otimiza processos.</b> A experiência profissional orienta as decisões.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 · ENCERRAMENTO -->
+    <section class="slide slide--close slide--dark slide--wave" id="fim" data-label="Viaza" data-wave-mesh>
+      <div class="wrap close">
+        <img class="close__avatar" src="assets/igor.webp" alt="Igor Souza" width="144" height="144" />
+        <blockquote class="close__quote">“A IA abriu novas possibilidades para criar conteúdo de qualidade. Acredito que as marcas capazes de conquistar atenção, sustentar o interesse e ampliar seu alcance têm uma grande oportunidade de transformar boas ideias em grandes resultados.”</blockquote>
+        <div class="close__who">
+          <strong>Igor Souza <span class="vbadge" data-badge></span></strong>
+          <span>@oigorsop</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegação -->
+  <nav class="pager" aria-label="Navegação dos slides">
+    <button class="pager__btn" id="prev" aria-label="Slide anterior">↑</button>
+    <button class="pager__btn pager__btn--ink" id="next" aria-label="Próximo slide">↓</button>
+  </nav>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+  <script src="festa.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>
